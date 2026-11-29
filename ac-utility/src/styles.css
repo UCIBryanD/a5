@@ -1,1 +1,188 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+}
+
+/* generic sizer for div testing */
+.box {
+  min-height: 50px;
+  font-size: 2rem;
+}
+
+/* animations */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes fadeInL {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes fadeInR {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+.transition-fade-instant {
+  opacity: 0; 
+  animation: fadeIn 1s ease-in-out forwards; 
+}
+
+.transition-fade-scroll {
+  opacity: 0;
+  animation-name: fadeIn;
+  animation-timeline: view();
+  animation-range: entry 0% contain 50%;
+  animation-fill-mode: both;
+}
+
+.transition-left-scroll {
+  opacity: 0;
+  animation-name: fadeInL;
+  animation-timeline: view();
+  animation-range: entry 0% contain 50%;
+  animation-fill-mode: both;
+}
+
+.transition-right-scroll {
+  opacity: 0;
+  animation-name: fadeInR;
+  animation-timeline: view();
+  animation-range: entry 0% contain 50%;
+  animation-fill-mode: both;
+}
+
+
+.txt-white {
+  color: black;
+}
+
+
+/* solution for img-bg of low opacity */
+.custom-gif-bg {
+  position:relative;
+  background-color: white;
+}
+
+
+
+.custom-gif-child {
+  z-index:1;
+  color:black;
+}
+
+
+
+.smooth-hover {
+  transition: opacity 0.3s ease;
+}
+
+.smooth-hover:hover {
+  opacity: 0.5;
+}
+
+.custom-font {
+  font-family: "Clarity City", Arial, Helvetica, sans-serif;
+}
+
+/* have carousel fade correctly with text-only */
+.carousel-fade .carousel-item.active.carousel-item-start,
+.carousel-fade .carousel-item.active.carousel-item-end {
+  transition: opacity 0.4s ease-in-out;
+  opacity: 0;
+}
+
+.carousel-fade .carousel-item-next.carousel-item-start,
+.carousel-fade .carousel-item-prev.carousel-item-end {
+  transition: opacity 0.4s ease-in-out;
+  opacity: 1;
+}
+
+
+/* similar to custom gif bg option */
+.blur-dark {
+  position:relative;
+}
+
+
+
+.blur-dark-child {
+  z-index:1;
+  color:white;
+}
+
+.footer {
+  background-color: #171717;
+}
+
+
+/* darken hover */
+.hover-container {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-container .hover-text {
+  visibility: hidden;
+  opacity: 0;
+  text-align: center;
+  z-index: 1;
+  transition: opacity 0.3s ease, visibility 0.3s ease; 
+}
+.hover-container:hover .hover-text {
+  visibility: visible;
+  opacity: 1;    
+}
+
+
+
+
+/* text-overlay on hover */
+.overlay-text-container {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+.overlay-text-container .overlay-text {
+  visibility: hidden;
+  opacity: 0;
+  text-align: center;
+  z-index: 1;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  color: white;
+  background-color: rgba(9, 9, 9, 0.852);
+}
+
+.overlay-text-container:hover .overlay-text {
+  visibility: visible;
+  opacity: 1;   
+}
