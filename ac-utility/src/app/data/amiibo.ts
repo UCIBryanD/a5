@@ -1,9 +1,9 @@
-interface AmiiboResponse {
+export interface AmiiboResponse {
     name:string;
     character:string;
     amiiboSeries:string;
     gameSeries:string;
-    image:string;
+    imgwebp:string;
     release: {
         au:string;
         eu:string;
@@ -25,16 +25,20 @@ export class Amiibo {
     type:string = "typePlaceholder";
     head:string = "";
     tail:string = "";
+    id:string = "";
 
     constructor(objectModel:AmiiboResponse) {
+        //console.log(objectModel);
         this.name = objectModel["name"];
+        //console.log(this.name);
         this.character = objectModel["character"];
         this.amiiboSeries = objectModel["amiiboSeries"];
         this.gameSeries = objectModel["gameSeries"];
-        this.imageUrl = objectModel["image"];
+        this.imageUrl = objectModel["imgwebp"];
         this.release = objectModel["release"];
         this.type = objectModel["type"];
         this.head = objectModel["head"];
         this.tail = objectModel["tail"];
+        this.id = this.head + this.tail;
     }
 }

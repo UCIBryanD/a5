@@ -1,0 +1,24 @@
+<app-navbar></app-navbar>
+
+
+
+<div class="container">
+  <div class="d-flex container-fluid w-100 h-100 justify-content-center align-items-center text-center transition-fade-instant ">
+    
+  </div>
+
+  @if (amiibo()) {
+    <div class="container">
+    <div class="card">
+        <img [src]="amiibo().imageUrl" class="card-img-top" alt="...">
+        <div class="card-body">
+            <p class="card-text">{{amiibo().name}}</p>
+        </div>
+    </div>
+    </div>
+    }
+</div>
+<button (click)="getData()">API Call</button>
+
+
+<app-footer></app-footer>

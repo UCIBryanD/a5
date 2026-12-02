@@ -1,6 +1,8 @@
 import { ConstructorProvider, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Amiibo } from '../data/amiibo';
+import { AmiiboResponse } from '../data/amiibo';
 
 
 @Injectable({
@@ -18,20 +20,45 @@ export class ApiService {
 
     //uri = this.base_url + "/?name=mario";
     return firstValueFrom(this.http.get(uri)).then((response) => {
-      console.log(response);
+      //console.log(response);
       return response;
     }, (err) => {
       return err;
     });
   }
 
-  getAll() {
-    this.sendRequest('/');
+  getAll(): Promise<Amiibo[]> {
+    return this.sendRequest('/').then((data) => {
+      const json_arr = data["amiibo"].map((json_obj: AmiiboResponse) => new Amiibo(json_obj));
+      return json_arr;
+    });
   }
 
-  getName(name:string) {
-    this.sendRequest("/?name=" + name);
+  getSingle(endpt:string): Promise<Amiibo> {
+    return this.sendRequest(endpt).then((data) => {
+      console.log(data);
+
+      const amiibo = new Amiibo(data["amiibo"]);
+      //console.log(amiibo);
+      //console.log("split");
+      return amiibo;
+    });
   }
+
+  getName(name:string): Promise<Amiibo> {
+    return this.getSingle("/?name=" + name).then((data) => {
+      return data;
+    });
+  }
+
+  async getId(id:string) {
+    //console.log(this.getSingle("/?id=" + id));
+    return this.getSingle("/?id=" + id).then((data) => {
+      //console.log(data);
+      return data;
+    });
+  }
+
 
   
 }

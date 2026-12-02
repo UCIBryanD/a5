@@ -14,7 +14,9 @@ export class PageHome {
   constructor(private api_service: ApiService) {}
 
   callApi() {
-    this.api_service.getAll();
+    this.api_service.getAll().then((data) => {
+      console.log(data);
+    });
   }
 }
 

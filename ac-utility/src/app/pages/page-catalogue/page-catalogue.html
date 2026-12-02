@@ -7,8 +7,27 @@
     <em style="font-size:7em;">fstufs</em>
   </div>
   <div class="container">
-    
+    @for (row_ct of [].constructor(num_rows()); track $index; let r_index = $index) {
+      <div class="row py-4">
+      @for (col_ct of [].constructor(num_cols()); track $index; let c_index = $index) {
+        @if ((r_index * num_cols() + c_index) < display_amiibo().length) {
+          <div class="d-flex col-md-{{12 / num_cols()}} col-6">
+            <a [href]="'amiibo/' + display_amiibo()[r_index * num_cols() + c_index].id">
+              <div class="card">
+                <img src="{{display_amiibo()[r_index * num_cols() + c_index].imageUrl}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <p class="card-text">{{r_index * num_cols() + c_index}}. {{display_amiibo()[r_index * num_cols() + c_index].name}}</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          
+        }
+      }
+      </div>
+    }
   </div>
+  <button (click)="getAllAmiibo()">API Call</button>
 </div>
 
 
