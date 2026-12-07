@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { KeyValuePipe } from '@angular/common';
 import { App } from './app';
 import { PageCatalogue } from './pages/page-catalogue/page-catalogue';
 import { PageHome } from './pages/page-home/page-home';
@@ -21,8 +22,9 @@ export const routes: Routes = [
   imports: [
     Navbar,
     Footer,
-    RouterModule.forRoot(routes)
+    RouterModule.forRoot(routes),
+    KeyValuePipe
   ],
-  exports: [RouterModule]
+  exports: [RouterModule, KeyValuePipe]
 })
 export class AppRoutingModule { }

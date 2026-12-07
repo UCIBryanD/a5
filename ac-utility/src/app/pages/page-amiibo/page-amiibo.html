@@ -7,18 +7,74 @@
     
   </div>
 
-  @if (amiibo()) {
-    <div class="container">
-    <div class="card">
-        <img [src]="amiibo().imageUrl" class="card-img-top" alt="...">
-        <div class="card-body">
-            <p class="card-text">{{amiibo().name}}</p>
+    @if (amiibo()) {
+        <div class="row justify-content-center">
+            <div class="col-md-4 text-center">
+                <img [src]="amiibo().imageUrl" alt="...">
+            </div>
+            <div class="col-4">
+                <h1 class="text-center">{{amiibo().name}}</h1>
+                <p>{{amiibo().character}} {{amiibo().type}} from {{amiibo().gameSeries}}</p>
+                <p>{{amiibo().amiiboSeries}} Series Amiibo</p>
+                <p>Release:</p>
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th scope="col">Region</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    @for (dates of amiibo().release | keyvalue; track dates) {
+                        <tr>
+                            <td>{{dates.key}}</td>
+                            <td>{{dates.value}}</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+
+            </div>
         </div>
-    </div>
-    </div>
+        <div class="container">
+            <h2>Games it's used in</h2>
+            <div class="accordion">
+                @for(entry of amiibo().getGames() | keyvalue; track entry) {
+                    @if (entry.value.length != 0) {
+                        <div class="card">
+                            <div class="card-header btn btn-link text-start" type="button" data-bs-toggle="collapse" [attr.data-bs-target]="'#' + getConsoleName(entry.key)" >
+                                <h2 class="mb-0">{{getConsoleName(entry.key)}}</h2>
+                            </div>
+
+                            <div [id]="getConsoleName(entry.key)" class="collapse show" data-bs-parent="#accordion">
+                                <div class="card-body">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Game</th>
+                                                <th scope="col">Usage</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @for (amiiboGame of entry.value; track amiiboGame) {
+                                                <tr>
+                                                    <td>{{amiiboGame.getName()}}</td>
+                                                    <td>{{amiiboGame.getUsage()}}</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <a [href]="'https://amiiboapi.org/api/amiibo/?id=0x' + amiibo().id">API Link</a>
     }
+
 </div>
-<button (click)="getData()">API Call</button>
-
-
 <app-footer></app-footer>

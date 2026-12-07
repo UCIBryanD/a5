@@ -37,9 +37,10 @@ export class ApiService {
   getSingle(endpt:string): Promise<Amiibo> {
     return this.sendRequest(endpt).then((data) => {
       console.log(data);
+      console.log("data dump");
 
-      const amiibo = new Amiibo(data["amiibo"]);
-      //console.log(amiibo);
+      const amiibo = new Amiibo(data["amiibo"][0]); // changes depending on whether subinfo of "amiibo" is array or not
+      console.log(amiibo);
       //console.log("split");
       return amiibo;
     });
@@ -51,13 +52,23 @@ export class ApiService {
     });
   }
 
-  async getId(id:string) {
+  getId(id:string) {
     //console.log(this.getSingle("/?id=" + id));
     return this.getSingle("/?id=" + id).then((data) => {
       //console.log(data);
       return data;
     });
   }
+
+  getUsage(head:string) {
+    return this.getSingle("/?character=0x" + head + "&showusage").then((data) => {
+      //console.log("usage");
+      //console.log(data);
+      return data;
+    });
+  }
+
+
 
 
   
