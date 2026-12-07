@@ -73,26 +73,15 @@ body {
   animation-fill-mode: both;
 }
 
-
-.txt-white {
-  color: black;
+.gif-bg {
+  min-height: 100vh;
+  background-image: url('/images/bggif.gif');
 }
 
-
-/* solution for img-bg of low opacity */
-.custom-gif-bg {
-  position:relative;
-  background-color: white;
+.page-bg {
+  background-color: rgba(255, 255, 255, 0.9);
+  opacity: 0.5;
 }
-
-
-
-.custom-gif-child {
-  z-index:1;
-  color:black;
-}
-
-
 
 .smooth-hover {
   transition: opacity 0.3s ease;
@@ -106,36 +95,15 @@ body {
   font-family: "Clarity City", Arial, Helvetica, sans-serif;
 }
 
-/* have carousel fade correctly with text-only */
-.carousel-fade .carousel-item.active.carousel-item-start,
-.carousel-fade .carousel-item.active.carousel-item-end {
-  transition: opacity 0.4s ease-in-out;
-  opacity: 0;
-}
-
-.carousel-fade .carousel-item-next.carousel-item-start,
-.carousel-fade .carousel-item-prev.carousel-item-end {
-  transition: opacity 0.4s ease-in-out;
-  opacity: 1;
-}
-
-
 /* similar to custom gif bg option */
 .blur-dark {
   position:relative;
 }
 
-
-
 .blur-dark-child {
   z-index:1;
   color:white;
 }
-
-.footer {
-  background-color: #171717;
-}
-
 
 /* darken hover */
 .hover-container {

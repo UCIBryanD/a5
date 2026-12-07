@@ -16,7 +16,7 @@ import { Amiibo } from '../../data/amiibo';
 export class PageCatalogue {
   //display_amiibo:Amiibo[] = [];
   display_amiibo = signal<Amiibo[] | any>(null);
-  num_entries: number = 1000;
+  num_entries: number = 100;
 
   //num_rows: number = 0;
   num_rows = signal<number | any>(0);

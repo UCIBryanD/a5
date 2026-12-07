@@ -1,21 +1,17 @@
+
+<div class="bg-image gif-bg custom-font">
 <app-navbar></app-navbar>
 
-
-
-<div class="container">
-  <div class="d-flex container-fluid w-100 h-100 justify-content-center align-items-center text-center transition-fade-instant ">
-    
-  </div>
-
+<div class="container transition-fade-instant page-bg">
     @if (amiibo()) {
-        <div class="row justify-content-center">
-            <div class="col-md-4 text-center">
+        <div class="row justify-content-center py-5">
+            <div class="col-md-4 col-12 text-center">
                 <img [src]="amiibo().imageUrl" alt="...">
             </div>
-            <div class="col-4">
+            <div class="col-md-4 col-12">
                 <h1 class="text-center">{{amiibo().name}}</h1>
+                <h6 class="text-center">{{amiibo().amiiboSeries}} Series Amiibo</h6>
                 <p>{{amiibo().character}} {{amiibo().type}} from {{amiibo().gameSeries}}</p>
-                <p>{{amiibo().amiiboSeries}} Series Amiibo</p>
                 <p>Release:</p>
                 <table class="table table-striped table-bordered">
                     <thead>
@@ -37,13 +33,13 @@
 
             </div>
         </div>
-        <div class="container">
+        <div class="container py-1">
             <h2>Games it's used in</h2>
             <div class="accordion">
                 @for(entry of amiibo().getGames() | keyvalue; track entry) {
                     @if (entry.value.length != 0) {
                         <div class="card">
-                            <div class="card-header btn btn-link text-start" type="button" data-bs-toggle="collapse" [attr.data-bs-target]="'#' + getConsoleName(entry.key)" >
+                            <div class="card-header btn btn-link text-start text-decoration-none" type="button" data-bs-toggle="collapse" [attr.data-bs-target]="'#' + getConsoleName(entry.key)" >
                                 <h2 class="mb-0">{{getConsoleName(entry.key)}}</h2>
                             </div>
 
@@ -78,3 +74,4 @@
 
 </div>
 <app-footer></app-footer>
+</div>

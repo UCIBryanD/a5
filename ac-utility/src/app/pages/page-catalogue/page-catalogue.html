@@ -1,8 +1,6 @@
+<div class="gif-bg custom-font">
 <app-navbar></app-navbar>
-
-
-
-<div class="container">
+<div class="container transition-fade-instant page-bg">
   <div class="d-flex container-fluid w-100 h-100 justify-content-center align-items-center text-center transition-fade-instant ">
     <em style="font-size:7em;">fstufs</em>
   </div>
@@ -11,9 +9,9 @@
       <div class="row py-4">
       @for (col_ct of [].constructor(num_cols()); track $index; let c_index = $index) {
         @if ((r_index * num_cols() + c_index) < display_amiibo().length) {
-          <div class="d-flex col-md-{{12 / num_cols()}} col-6">
+          <div class="d-flex col-md-{{12 / num_cols()}} col-6 text-center justify-content-center">
             <a [href]="'amiibo/' + display_amiibo()[r_index * num_cols() + c_index].id">
-              <div class="card">
+              <div class="card text-center">
                 <img src="{{display_amiibo()[r_index * num_cols() + c_index].imageUrl}}" class="card-img-top" alt="...">
                 <div class="card-body">
                   <p class="card-text">{{r_index * num_cols() + c_index}}. {{display_amiibo()[r_index * num_cols() + c_index].name}}</p>
@@ -29,6 +27,5 @@
   </div>
   <button (click)="getAllAmiibo()">API Call</button>
 </div>
-
-
 <app-footer></app-footer>
+</div>
