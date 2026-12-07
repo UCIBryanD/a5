@@ -2,17 +2,22 @@
 <div class="bg-image gif-bg custom-font">
 <app-navbar></app-navbar>
 
-<div class="container transition-fade-instant page-bg">
+<div class="container transition-fade-instant mt-5 page-bg">
     @if (amiibo()) {
-        <div class="row justify-content-center py-5">
-            <div class="col-md-4 col-12 text-center">
-                <img [src]="amiibo().imageUrl" alt="...">
+        <div class="row justify-content-center gy-3 py-5">
+            <div class="col-12 px-5 d-lg-none">
+                <h1 class="text-center fw-bold">{{amiibo().name}}</h1>
             </div>
-            <div class="col-md-4 col-12">
-                <h1 class="text-center">{{amiibo().name}}</h1>
-                <h6 class="text-center">{{amiibo().amiiboSeries}} Series Amiibo</h6>
+            <div class="d-flex col-lg-5 px-5 text-center align-items-center justify-content-center">
+                <img class="img-fluid" [src]="amiibo().imageUrl" alt="...">
+            </div>
+            <div class="col-lg-5 col-12 px-5">
+                <h1 class="text-center d-none d-lg-block fw-bold">{{amiibo().name}}</h1>
+                <h6 class="text-center"><em>{{amiibo().amiiboSeries}}</em></h6>
+                <hr>
+                <h5 class="pt-3 fw-bold">Info:</h5>
                 <p>{{amiibo().character}} {{amiibo().type}} from {{amiibo().gameSeries}}</p>
-                <p>Release:</p>
+                <h5 class="pt-3 fw-bold">Release:</h5>
                 <table class="table table-striped table-bordered">
                     <thead>
                         <tr>
@@ -33,8 +38,9 @@
 
             </div>
         </div>
-        <div class="container py-1">
-            <h2>Games it's used in</h2>
+        <hr>
+        <div class="container py-1 px-5">
+            <h2 class="text-decoration-underline">Games it's used in</h2>
             <div class="accordion">
                 @for(entry of amiibo().getGames() | keyvalue; track entry) {
                     @if (entry.value.length != 0) {

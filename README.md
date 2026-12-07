@@ -43,13 +43,16 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 ### Part 1: Styling
 7. In a couple of sentences, describe what **styling** you applied to your app to differentiate it from your framework's default components. Make sure to point out your colors, font, and other CSS property.
 
+- Custom background images + looping transition
+- Custom font ()
+- Opacity changes on pages
 
 
 ### Part 2: Basic features
 In a couple of sentences each, describe your app's ...
 
 8. re-usable components.
-
+The reusable components are notably the navbar and footer, present on all pages.
 
 
 9. pages.

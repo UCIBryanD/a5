@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Footer } from '../../footer/footer';
 import { Navbar } from '../../navbar/navbar';
@@ -23,6 +23,7 @@ export class PageCatalogue {
   //num_cols: number = 4;
   num_cols = signal<number | any>(4);
 
+
   constructor(private route: ActivatedRoute, private api_service: ApiService) {
     this.getAllAmiibo();
   }
@@ -31,13 +32,25 @@ export class PageCatalogue {
   getAllAmiibo() {
     this.api_service.getAll().then((data) => {
       //this.display_amiibo = data.slice(0, this.num_entries);
-      this.display_amiibo.set(data.slice(0, this.num_entries));
+      this.setAmiibo(data.slice(0, this.num_entries));
       console.log(this.display_amiibo());
 
       if (this.display_amiibo().length == 0) {this.num_rows.set(0);}
       else {this.num_rows.set(Math.floor(this.display_amiibo().length / this.num_cols()) + 1);}
-      console.log(this.num_rows());
-      console.log(this.num_cols());
+      //console.log(this.num_rows());
+      //console.log(this.num_cols());
+    });
+  }
+
+  setAmiibo(data:Amiibo[]) {
+    this.display_amiibo.set(data);
+  }
+
+  search() {
+    this.api_service.getAll().then((data) => {
+      for (let i = 0; i < data.length; ++i) {
+
+      }
     });
   }
 }

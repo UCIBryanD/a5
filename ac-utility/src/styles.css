@@ -44,6 +44,16 @@ body {
   }
 }
 
+@keyframes scrollBg {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    /* Adjust pixel value to match your image's rendered width for a seamless loop */
+    background-position: -1920px -1080px; 
+  }
+}
+
 .transition-fade-instant {
   opacity: 0; 
   animation: fadeIn 1s ease-in-out forwards; 
@@ -75,12 +85,15 @@ body {
 
 .gif-bg {
   min-height: 100vh;
-  background-image: url('/images/bggif.gif');
+  background: url('/images/testbg3.png') repeat;
+  background-size: 100%;
+  animation: scrollBg 30s linear infinite;
 }
 
 .page-bg {
   background-color: rgba(255, 255, 255, 0.9);
   opacity: 0.5;
+  background-clip: content-box;
 }
 
 .smooth-hover {
@@ -154,3 +167,4 @@ body {
   visibility: visible;
   opacity: 1;   
 }
+
