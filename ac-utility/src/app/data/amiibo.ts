@@ -67,11 +67,11 @@ export class Amiibo {
         this.type = objectModel["type"];
         this.head = objectModel["head"];
         this.tail = objectModel["tail"];
-        console.log(Object.keys(GameConsoles));
+        //console.log(Object.keys(GameConsoles));
         
         Object.keys(GameConsoles).forEach(gameconsole => {
             if (objectModel.hasOwnProperty(gameconsole)) {
-                console.log("yes prop " + gameconsole);
+                //console.log("yes prop " + gameconsole);
                 //const objm = JSON.parse(objectModel);
                 //const v = objectModel[gameconsole];
                 this.games[gameconsole] = [];

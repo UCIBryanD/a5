@@ -9,7 +9,8 @@
                 <h1 class="text-center fw-bold">{{amiibo().name}}</h1>
             </div>
             <div class="d-flex col-lg-5 px-5 text-center align-items-center justify-content-center">
-                <img class="img-fluid" [src]="amiibo().imageUrl" alt="...">
+                <img class="img-fluid d-block" [src]="amiibo().imageUrl" alt="...">
+                <!-- <a class="d-block" [href]="'https://amiiboapi.org/api/amiibo/?id=0x' + amiibo().id">API Link</a> -->
             </div>
             <div class="col-lg-5 col-12 px-5">
                 <h1 class="text-center d-none d-lg-block fw-bold">{{amiibo().name}}</h1>
@@ -75,7 +76,6 @@
                 }
             </div>
         </div>
-        <a [href]="'https://amiiboapi.org/api/amiibo/?id=0x' + amiibo().id">API Link</a>
     }
 
 </div>

@@ -3,31 +3,34 @@
 <div class="container transition-fade-instant page-bg mt-5">
   <div class="container-fluid w-100 h-100 justify-content-center align-items-center text-center transition-fade-instant py-5">
     <h1 style="font-size:4em;">Catalogue Search</h1>
-    <h5>Enter an amiibo's name, or search by another</h5>
+    <h5>Enter an amiibo's name, or search by another category</h5>
     <form class="py-5">
-      <div class="d-flex row form-group align-items-center justify-content-center">
-        <div class="col-2 text-center">
-          <input type="text" class="form-control" placeholder="Enter search...">
+      <div class="d-flex row form-group align-items-center justify-content-center gy-4">
+        <div class="col-9 col-lg-3 text-center">
+          <input #searchTerm type="text" class="form-control" placeholder="Enter search...">
         </div>
-        <div class="col-2 text-center">
-          <select class="form-control form-inline" id="selectMode">
-            <option>All</option>
-            <option>Character Name</option>
-            <option>Game Series</option>
+        <div class="col-9 col-sm-9 col-lg-3 text-center">
+          <select #selectMode class="form-control form-inline" id="selectMode">
+            <option value="0">All</option>
+            <option value="1">Character Name</option>
+            <option value="2">Game Series</option>
           </select>
         </div>
-        <div class="d-flex col-2 text-center justify-content-center align-items-center">
+        <div class="d-flex col-6 col-sm-4 col-lg-3 text-center justify-content-center align-items-center">
             <div class="form-check form-check-inline">
-              <input class="form-check-input" type="checkbox" id="checkboxFigurines" value="option1">
+              <input #figurines class="form-check-input" type="checkbox" checked id="checkboxFigurines">
               <label class="form-check-label" for="checkboxFigurines">Figurines</label>
             </div>
             <div class="form-check form-check-inline">
-              <input class="form-check-input" type="checkbox" id="checkboxCard" value="option2">
+              <input #cards class="form-check-input" type="checkbox" checked id="checkboxCard">
               <label class="form-check-label" for="checkboxCard">Cards</label>
             </div>
         </div>
-        <div class="col-1">
-          <button class="btn btn-secondary" type="button" id="form-enter" (click)="search()">Search</button>
+        <div class="col-3 col-sm-3 col-lg-1">
+          <input #amiiboCt type="number" class="form-control" id="quantityInput" min="1" max="1000" step="1" value="100">
+        </div>
+        <div class="col-12 col-sm-2 col-lg-1">
+          <button class="btn btn-secondary" type="button" id="form-enter" (click)="search(searchTerm.value, selectMode.value, figurines.checked, cards.checked, amiiboCt.value)">Search</button>
         </div>
       </div>
     </form>
@@ -36,18 +39,18 @@
   </div>
   <div class="container px-5">
     @if (display_amiibo() == null || display_amiibo().length === 0) {
-      <h3 class="text-center">No results found</h3>
+      <h3 class="text-center pb-5">No results found</h3>
     }
     @for (row_ct of [].constructor(num_rows()); track $index; let  r_index = $index) {
       <div class="row py-4 gy-5">
       @for (col_ct of [].constructor(num_cols()); track $index; let c_index = $index) {
         @if ((r_index * num_cols() + c_index) < display_amiibo().length) {
           <div class="d-flex col-md-6 col-lg-{{12 / num_cols()}} col-12 text-center justify-content-center transition-fade-instant">
-            <a [href]="'amiibo/' + display_amiibo()[r_index * num_cols() + c_index].id">
+            <a [href]="'amiibo/' + display_amiibo()[r_index * num_cols() + c_index].id" class="text-decoration-none">
               <div class="card text-center">
                 <img src="{{display_amiibo()[r_index * num_cols() + c_index].imageUrl}}" class="card-img-top smooth-hover" alt="...">
                 <div class="card-body">
-                  <p class="card-text">{{r_index * num_cols() + c_index}}. {{display_amiibo()[r_index * num_cols() + c_index].name}}</p>
+                  <h4 class="card-text">{{r_index * num_cols() + c_index + 1}}. {{display_amiibo()[r_index * num_cols() + c_index].name}}</h4>
                 </div>
               </div>
             </a>
