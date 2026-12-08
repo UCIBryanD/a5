@@ -10,7 +10,7 @@
             </div>
             <div class="d-flex col-lg-5 px-5 text-center align-items-center justify-content-center">
                 <img class="img-fluid d-block" [src]="amiibo().imageUrl" alt="...">
-                <!-- <a class="d-block" [href]="'https://amiiboapi.org/api/amiibo/?id=0x' + amiibo().id">API Link</a> -->
+                <a class="d-block" [href]="'https://amiiboapi.org/api/amiibo/?id=0x' + amiibo().id">API Link</a>
             </div>
             <div class="col-lg-5 col-12 px-5">
                 <h1 class="text-center d-none d-lg-block fw-bold">{{amiibo().name}}</h1>
@@ -40,7 +40,7 @@
             </div>
         </div>
         <hr>
-        <div class="container py-1 px-5">
+        <div class="container py-5 px-5">
             <h2 class="text-decoration-underline">Games it's used in</h2>
             <div class="accordion">
                 @for(entry of amiibo().getGames() | keyvalue; track entry) {

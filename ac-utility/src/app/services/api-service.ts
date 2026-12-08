@@ -11,7 +11,7 @@ import { AmiiboResponse } from '../data/amiibo';
 
 
 export class ApiService {
-  base_url:string = "https://amiiboapi.org/api/amiibo";
+  base_url:string = "https://amiiboapi.org/api";
 
   constructor(private http:HttpClient) {}
 
@@ -28,7 +28,7 @@ export class ApiService {
   }
 
   getAll(): Promise<Amiibo[]> {
-    return this.sendRequest('/').then((data) => {
+    return this.sendRequest('/amiibo/').then((data) => {
       const json_arr = data["amiibo"].map((json_obj: AmiiboResponse) => new Amiibo(json_obj));
       return json_arr;
     });
@@ -37,34 +37,68 @@ export class ApiService {
   getSingle(endpt:string): Promise<Amiibo> {
     return this.sendRequest(endpt).then((data) => {
       console.log(data);
-      console.log("data dump");
-
+      //console.log("data dump");
+      
       const amiibo = new Amiibo(data["amiibo"][0]); // changes depending on whether subinfo of "amiibo" is array or not
-      console.log(amiibo);
+      //console.log(amiibo);
       //console.log("split");
       return amiibo;
     });
   }
 
+  getSingleId(endpt:string, id:string): Promise<Amiibo> {
+    return this.sendRequest(endpt).then((data) => {
+      for (let i = 0; i < data["amiibo"].length; ++i) {
+        console.log(data["amiibo"][i]);
+        if (data["amiibo"][i].head + data["amiibo"][i].tail === id) {
+          console.log(data["amiibo"][i]);
+          return new Amiibo(data["amiibo"][i]);
+        }
+      }
+      return new Amiibo(data["amiibo"][0]); 
+    });
+  }
+
   getName(name:string): Promise<Amiibo> {
-    return this.getSingle("/?name=" + name).then((data) => {
+    return this.getSingle("/amiibo/?name=" + name).then((data) => {
       return data;
     });
   }
 
   getId(id:string) {
     //console.log(this.getSingle("/?id=" + id));
-    return this.getSingle("/?id=" + id).then((data) => {
+    return this.getSingle("/amiibo/?id=" + id).then((data) => {
       //console.log(data);
       return data;
     });
   }
 
-  getUsage(head:string) {
-    return this.getSingle("/?character=0x" + head + "&showusage").then((data) => {
+  getUsage(id:string) {
+    return this.getSingleId("/amiibo/?character=0x" + id.substring(0, 4) + "&showusage", id).then((data) => {
       //console.log("usage");
-      //console.log(data);
       return data;
+    });
+  }
+
+  getAllGames() {
+    return this.sendRequest("/gameseries").then((data) => {
+      console.log(data);
+      let allGames:string[] = []
+      for (let i = 0; i < data["amiibo"].length; ++i) {
+        allGames.push(data["amiibo"][i]["name"]);
+      }
+      return allGames;
+    });
+  }
+
+  getAllSeries() {
+    return this.sendRequest("/amiiboseries").then((data) => {
+      console.log(data);
+      let allSeries:string[] = []
+      for (let i = 0; i < data["amiibo"].length; ++i) {
+        allSeries.push(data["amiibo"][i]["name"]);
+      }
+      return allSeries;
     });
   }
 

@@ -1,0 +1,19 @@
+<div class="gif-bg custom-font">
+<app-navbar></app-navbar>
+<div class="container transition-fade-instant page-bg mt-5">
+  <div class="container-fluid w-100 h-100 justify-content-center align-items-center text-center transition-fade-instant py-5">
+    <h1 style="font-size:4em;">List by Game Series</h1>
+    
+    @for (kv of listAmiibo() | keyvalue; track kv) {
+      <div class="px-5 py-2">
+      <h2 class="text-decoration-underline text-start">{{kv.key}}</h2>
+      @for (amiibo of kv.value; track amiibo) {
+        <p class="text-start"><a [href]="'amiibo/' + amiibo.id">{{amiibo.name}}</a></p>
+      }
+      <hr>
+      </div>
+    }
+  </div>
+</div>
+<app-footer></app-footer>
+</div>

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Footer } from '../../footer/footer';
 import { Navbar } from '../../navbar/navbar';
@@ -16,7 +16,7 @@ import { Amiibo } from '../../data/amiibo';
 export class PageCatalogue {
   //display_amiibo:Amiibo[] = [];
   display_amiibo = signal<Amiibo[] | any>(null);
-  num_entries: number = 10;
+  num_entries: number = 0;
 
   //num_rows: number = 0;
   num_rows = signal<number | any>(0);
@@ -48,10 +48,10 @@ export class PageCatalogue {
 
   search(searchTerm:string, selectMode:string, figurines:boolean, cards:boolean, amiiboCt:string) {
     console.log(searchTerm);
-    console.log(selectMode);
-    console.log(figurines);
-    console.log(cards);
-    console.log(amiiboCt);
+    //console.log(selectMode);
+    //console.log(figurines);
+    //console.log(cards);
+    //console.log(amiiboCt);
     searchTerm = searchTerm.toLowerCase();
     let ct = Number(amiiboCt);
     console.log(ct);
@@ -92,6 +92,7 @@ export class PageCatalogue {
         else {subset.push(data[i]);}
       }
 
+      console.log(subset);
       this.setAmiibo(subset);
 
     });

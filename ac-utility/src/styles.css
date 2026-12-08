@@ -91,9 +91,13 @@ body {
 }
 
 .page-bg {
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 254, 249, 0.95);
   opacity: 0.5;
   background-clip: content-box;
+}
+
+.home-text {
+  font-size:2em;
 }
 
 .smooth-hover {
@@ -105,7 +109,11 @@ body {
 }
 
 .custom-font {
-  font-family: "Clarity City", Arial, Helvetica, sans-serif;
+  font-family: "FreeMono", sans-serif;
+}
+
+.header-footer {
+  background-color: rgb(167, 136, 79);
 }
 
 /* similar to custom gif bg option */

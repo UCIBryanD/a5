@@ -23,7 +23,7 @@ export class PageAmiibo implements OnInit{
     }
   	//TODO: Inject the spotifyService and use it to get the track data
     //console.log(this.amiibo_id.substring(0, 4));
-    this.apiService.getUsage(this.amiibo_id.substring(0, 4)).then((response) => {
+    this.apiService.getUsage(this.amiibo_id).then((response) => {
       //console.log(response);
       this.amiibo.set(response);
       //this.amiibo_sig.set(response);

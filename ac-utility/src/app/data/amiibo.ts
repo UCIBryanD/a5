@@ -5,7 +5,7 @@ const GameConsoles = {
     gamesSwitch2: "gamesSwitch2"
 }
 
-interface customMap {
+export interface customMap {
     [key:string]: any;
 }
 
